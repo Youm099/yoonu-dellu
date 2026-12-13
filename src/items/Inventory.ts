@@ -1,50 +1,34 @@
-
 import { Item } from "./Item";
 
 export class Inventory {
+  private readonly items = new Map<string, Item>();
 
-    private items: Item[];
+  add(item: Item): void {
+    this.items.set(item.name.toLowerCase(), item);
+  }
 
-    constructor() {
-        this.items = [];
+  remove(name: string): Item | undefined {
+    const key = name.toLowerCase();
+    const item = this.items.get(key);
+    if (item) {
+      this.items.delete(key);
     }
+    return item;
+  }
 
-    addItem(item: Item): void {
-        if (this.hasItem(item.getId())) {
-            console.log(`${item.getName()} is already in the inventory.`);
-            return;
-        }
+  has(name: string): boolean {
+    return this.items.has(name.toLowerCase());
+  }
 
-        this.items.push(item);
-        console.log(`${item.getName()} added to inventory!`);
-    }
+  get(name: string): Item | undefined {
+    return this.items.get(name.toLowerCase());
+  }
 
-    removeItem(id: string): void {
-        const index = this.items.findIndex(
-            item => item.getId() === id
-        );
+  list(): Item[] {
+    return Array.from(this.items.values());
+  }
 
-        if (index === -1) {
-            console.log("Item not found in inventory.");
-            return;
-        }
-
-        const removedItem = this.items.splice(index, 1)[0];
-
-        console.log(`${removedItem.getName()} removed from inventory.`);
-    }
-
-    hasItem(id: string): boolean {
-        return this.items.some(
-            item => item.getId() === id
-        );
-    }
-
-    getItems(): Item[] {
-        return [...this.items];
-    }
-
-    getItemCount(): number {
-        return this.items.length;
-    }
+  get size(): number {
+    return this.items.size;
+  }
 }

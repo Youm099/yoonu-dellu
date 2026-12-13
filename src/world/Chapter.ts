@@ -1,76 +1,24 @@
-
 import { Location } from "./Location";
 
 export class Chapter {
-    private id: string;
-    private title: string;
-    private description: string;
-    private locations: Location[];
-    private unlocked: boolean;
-    private completed: boolean;
+  private completed = false;
 
-    constructor(
-        id: string,
-        title: string,
-        description: string,
-        locations: Location[] = [],
-        unlocked: boolean = false
-    ) {
-        this.id = id;
-        this.title = title;
-        this.description = description;
-        this.locations = [...locations];
-        this.unlocked = unlocked;
-        this.completed = false;
-    }
+  constructor(
+    public readonly title: string,
+    public readonly description: string,
+    public readonly locations: Location[] = [],
+  ) {}
 
-    getId(): string {
-        return this.id;
-    }
+  isCompleted(): boolean {
+    return this.completed;
+  }
 
-    getTitle(): string {
-        return this.title;
-    }
+  complete(): void {
+    this.completed = true;
+  }
 
-    getDescription(): string {
-        return this.description;
-    }
-
-    addLocation(location: Location): void {
-        const alreadyExists = this.getLocation(location.getId());
-
-        if (alreadyExists) {
-            return;
-        }
-
-        this.locations.push(location);
-    }
-
-    getLocation(id: string): Location | undefined {
-        return this.locations.find(
-            location => location.getId() === id
-        );
-    }
-
-    getLocations(): Location[] {
-        return [...this.locations];
-    }
-
-    unlock(): void {
-        this.unlocked = true;
-    }
-
-    isUnlocked(): boolean {
-        return this.unlocked;
-    }
-
-    complete(): void {
-        if (this.unlocked) {
-            this.completed = true;
-        }
-    }
-
-    isCompleted(): boolean {
-        return this.completed;
-    }
+  describe(): string {
+    const locationText = this.locations.map((location) => location.describe()).join("\n");
+    return `${this.title}\n${this.description}${locationText ? `\n${locationText}` : ""}`;
+  }
 }

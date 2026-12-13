@@ -1,83 +1,40 @@
-
 import { Chapter } from "./Chapter";
 import { Location } from "./Location";
 
 export class World {
-    private chapters: Chapter[];
-    private currentChapterId: string | null;
+  constructor(public readonly chapters: Chapter[] = []) {}
 
-    constructor() {
-        this.chapters = [];
-        this.currentChapterId = null;
-    }
+  addChapter(chapter: Chapter): void {
+    this.chapters.push(chapter);
+  }
 
-    addChapter(chapter: Chapter): void {
-        const alreadyExists = this.getChapter(chapter.getId());
+  getChapter(index: number): Chapter | undefined {
+    return this.chapters[index];
+  }
 
-        if (alreadyExists) {
-            return;
-        }
-
-        this.chapters.push(chapter);
-
-        // The first unlocked chapter becomes the current chapter.
-        if (
-            this.currentChapterId === null &&
-            chapter.isUnlocked()
-        ) {
-            this.currentChapterId = chapter.getId();
-        }
-    }
-
-    getChapter(id: string): Chapter | undefined {
-        return this.chapters.find(
-            chapter => chapter.getId() === id
-        );
-    }
-
-    getChapters(): Chapter[] {
-        return [...this.chapters];
-    }
-
-    getCurrentChapter(): Chapter | undefined {
-        if (this.currentChapterId === null) {
-            return undefined;
-        }
-
-        return this.getChapter(this.currentChapterId);
-    }
-
-    setCurrentChapter(id: string): boolean {
-        const chapter = this.getChapter(id);
-
-        if (!chapter || !chapter.isUnlocked()) {
-            return false;
-        }
-
-        this.currentChapterId = id;
-        return true;
-    }
-
-    unlockChapter(id: string): boolean {
-        const chapter = this.getChapter(id);
-
-        if (!chapter) {
-            return false;
-        }
-
-        chapter.unlock();
-        return true;
-    }
-
-    getLocation(id: string): Location | undefined {
-        for (const chapter of this.chapters) {
-            const location = chapter.getLocation(id);
-
-            if (location) {
-                return location;
-            }
-        }
-
-        return undefined;
-    }
+  static createYoonuDelluWorld(): World {
+    return new World([
+      new Chapter(
+        "Chapter 1 - The Awakening",
+        "Coumba enters the school courtyard and discovers the first clues.",
+        [
+          new Location("Courtyard", "A quiet place where the first lesson begins."),
+          new Location("Classroom", "The room where questions become knowledge."),
+        ],
+      ),
+      new Chapter(
+        "Chapter 2 - The Trial",
+        "The group follows the clues and prepares for the ritual.",
+        [
+          new Location("Library", "Old books hold the secrets of Yoonu Dellu."),
+          new Location("Baobab", "A meeting point under the great baobab tree."),
+        ],
+      ),
+      new Chapter(
+        "Chapter 3 - The Light",
+        "Every answer leads to a final understanding.",
+        [new Location("Sacred Clearing", "The last location on the path.")],
+      ),
+    ]);
+  }
 }
