@@ -1,15 +1,20 @@
-import { Student } from "./Student";
+
+import { Student, type GameEvent } from "./Student";
 
 export class CuriousStudent extends Student {
-  constructor(name: string, group: string = "General") {
-    super(name, group);
-  }
+    constructor(name: string) {
+        super(
+            name,
+            "An observant student who is always interested in discovering new things.",
+            "Observation"
+        );
+    }
 
-  override introduce(): string {
-    return `${super.introduce()} and always curious`;
-  }
+    speak(): string {
+        return "Wait! Did anyone notice that shadow just now?";
+    }
 
-  explore(subject: string): string {
-    return this.speak(`I want to learn more about ${subject}.`);
-  }
+    assist(event: GameEvent): string {
+        return `The curious student carefully observes ${event.description} and notices a looming shadow.`;
+    }
 }

@@ -1,12 +1,20 @@
+
 export abstract class Character {
-  constructor(
-    public readonly name: string,
-    public readonly role: string,
-  ) {}
+    protected name: string;
+    protected description: string;
 
-  abstract introduce(): string;
+    constructor(name: string, description: string) {
+        this.name = name;
+        this.description = description;
+    }
 
-  speak(message: string): string {
-    return `${this.name}: ${message}`;
-  }
+    abstract speak(): string;
+
+    getName(): string {
+        return this.name;
+    }
+
+    getDescription(): string {
+        return this.description;
+    }
 }

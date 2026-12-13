@@ -1,18 +1,27 @@
+
 import { Character } from "./Character";
 
-export class Student extends Character {
-  constructor(
-    name: string,
-    public readonly group: string = "General",
-  ) {
-    super(name, "Student");
-  }
+export interface GameEvent {
+    type: string;
+    description: string;
+    location?: string;
+}
 
-  introduce(): string {
-    return `${this.name}, ${this.role} from the ${this.group} group`;
-  }
+export abstract class Student extends Character {
+    protected ability: string;
 
-  ask(question: string): string {
-    return this.speak(question);
-  }
+    constructor(
+        name: string,
+        description: string,
+        ability: string
+    ) {
+        super(name, description);
+        this.ability = ability;
+    }
+
+    getAbility(): string {
+        return this.ability;
+    }
+
+    abstract assist(event: GameEvent): string;
 }

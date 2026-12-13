@@ -1,15 +1,21 @@
-import { Student } from "./Student";
+
+import { Student, type GameEvent } from "./Student";
 
 export class Skeptic extends Student {
-  constructor(name: string, group: string = "General") {
-    super(name, group);
-  }
+    constructor(name: string) {
+        super(
+            name,
+            "A student who questions everything and prefers logical explanations.",
+            "Critical thinking"
+        );
+    }
 
-  override introduce(): string {
-    return `${super.introduce()} and a skeptic`;
-  }
+    speak(): string {
+        return "There has to be a logical explanation, this is impossible...";
+    }
 
-  challenge(claim: string): string {
-    return this.speak(`How can we verify that ${claim}?`);
-  }
+    assist(event: GameEvent): string {
+        return `The skeptic examines ${event.description} and questions whether everything is as it seems.`;
+    }
 }
+

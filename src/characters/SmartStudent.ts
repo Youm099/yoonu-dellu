@@ -1,15 +1,20 @@
-import { Student } from "./Student";
+
+import { Student, type GameEvent } from "./Student";
 
 export class SmartStudent extends Student {
-  constructor(name: string, group: string = "General") {
-    super(name, group);
-  }
+    constructor(name: string) {
+        super(
+            name,
+            "An intelligent student who enjoys solving problems and connecting information.",
+            "Logical reasoning"
+        );
+    }
 
-  override introduce(): string {
-    return `${super.introduce()} and known for sharp solutions`;
-  }
+    speak(): string {
+        return "Let's do a reconstruciton. There must be a pattern.";
+    }
 
-  solve(problem: string): string {
-    return this.speak(`I can solve ${problem} step by step.`);
-  }
+    assist(event: GameEvent): string {
+        return `The smart student analyzes ${event.description} and tries to connect it with previously discovered clues.`;
+    }
 }
