@@ -1,4 +1,5 @@
-import { Student, type GameEvent } from "./Student";
+import type { GameEvent } from "./GameEvent";
+import { Student } from "./Student";
 
 export class Skeptic extends Student {
   constructor(name: string = "Yakhara") {
@@ -13,13 +14,13 @@ export class Skeptic extends Student {
     return `${this.name}: "There has to be a rational explanation for all of this... right?"`;
   }
 
-  assist(event: GameEvent): string {
+  assist(event: GameEvent): string | undefined {
     if (event.type === "wrong_placement") {
       return `${this.name}: "Wait—that didn't feel right at all! Are we sure we didn't misread the clue?"`;
     }
     if (event.type === "arrive" && event.location === "xamb") {
       return `${this.name}: "So this is the Xamb... Even if I don't buy all the legends, those three markers look deliberate."`;
     }
-    return `${this.name} frowns at ${event.description} and questions whether everything is truly as it seems.`;
+    return undefined;
   }
 }

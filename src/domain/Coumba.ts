@@ -5,20 +5,17 @@ import {
   LOCATION_DESCRIPTIONS,
   TIMER_WARNINGS,
 } from "../data/chapter1Text";
-import type { WarningThreshold } from "../systems/Timer";
-import type { Location, LocationId } from "../world/Location";
 import { Character } from "./Character";
+import type { Location, LocationId } from "./Location";
+import type { WarningThreshold } from "./Timer";
 
 export class Coumba extends Character {
   constructor(name: string = "Coumba") {
-    super(
-      name,
-      "A mysterious narrator, guide, and supernatural presence tied to Rufisque.",
-    );
+    super(name, "A mysterious narrator, guide, and supernatural presence tied to Rufisque.");
   }
 
   speak(): string {
-    return 'Coumba: "Walk carefully through the forgotten Rufisque, teacher. Every step costs time."';
+    return `${this.name}: "Walk carefully through the forgotten Rufisque, teacher. Every step costs time."`;
   }
 
   narrateIntroduction(): string {
@@ -26,19 +23,15 @@ export class Coumba extends Character {
   }
 
   narrateLocation(location: Location): string {
-    return LOCATION_DESCRIPTIONS[location.id]?.arrival ??
-      `You have arrived at ${location.getName()}. Be careful. This place remembers more than you think.`;
+    return LOCATION_DESCRIPTIONS[location.getId()].arrival;
   }
 
-  narrateEvent(eventDescription: string): string {
-    return `Coumba: "Something has shifted... ${eventDescription}"`;
+  narrateEnding(): readonly string[] {
+    return CHAPTER_COMPLETE_SCENE_7;
   }
 
-  narrateEnding(): string {
-    return CHAPTER_COMPLETE_SCENE_7.join("\n");
-  }
-
-  giveHint(locationId: LocationId, level: number = 0): string {
+  /** Hints get more precise with the level: 0, 1, then 2. */
+  giveHint(locationId: LocationId, level: number): string {
     const hints = COUMBA_HINTS[locationId];
     const index = Math.max(0, Math.min(level, hints.length - 1));
     return hints[index] ?? "Look carefully at your surroundings.";

@@ -1,7 +1,7 @@
 {
   "name": "yoonu-dellu",
   "version": "1.0.0",
-  "description": "",
+  "description": "Yoonu Dellu: The Forgotten Path, a text-based adventure game in TypeScript (OOP final project)",
   "main": "index.js",
   "scripts": {
     "dev": "tsx src/main.ts",

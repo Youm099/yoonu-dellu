@@ -1,5 +1,5 @@
-import type { LocationId } from "../world/Location";
-import type { RitualPosition } from "../systems/Ritual";
+import type { LocationId } from "../domain/Location";
+import type { RitualPosition } from "../domain/Ritual";
 
 export interface CutsceneBeat {
   readonly title: string;
@@ -10,6 +10,12 @@ export const CULTURAL_DISCLAIMER =
   "[Note: Yoonu Dellu draws inspiration from Lébou heritage and Senegalese spiritual traditions, " +
   "but the ritual arrangement, puzzle logic, and supernatural events in this game are fictional " +
   "mechanics and not documented traditional Xamb or Ndëpp practices.]";
+
+export const CHAPTER_1_TITLE = "Chapter 1 - The Forgotten Path";
+
+export const CHAPTER_1_DESCRIPTION =
+  "Trapped in a supernatural reflection of Rufisque, Mr. Ndoye and his students must gather offerings, " +
+  "uncover historical clues, and reconstruct the ritual in the Xamb.";
 
 export const INTRO_SCENES: readonly CutsceneBeat[] = [
   {

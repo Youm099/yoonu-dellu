@@ -1,9 +1,17 @@
 export class GameProgress {
-  private completedChapterIndexes = new Set<number>();
-  private completedRitualNames = new Set<string>();
-  private completedPuzzleIds = new Set<string>();
+  private currentChapterIndex: number;
+  private completedChapterIndexes: Set<number>;
+  private completedRitualNames: Set<string>;
 
-  constructor(public currentChapterIndex: number = 0) {}
+  constructor() {
+    this.currentChapterIndex = 0;
+    this.completedChapterIndexes = new Set<number>();
+    this.completedRitualNames = new Set<string>();
+  }
+
+  getCurrentChapterIndex(): number {
+    return this.currentChapterIndex;
+  }
 
   completeChapter(index: number): void {
     this.completedChapterIndexes.add(index);
@@ -21,23 +29,12 @@ export class GameProgress {
     return this.completedRitualNames.has(name);
   }
 
-  completePuzzle(id: string): void {
-    this.completedPuzzleIds.add(id);
-  }
-
-  isPuzzleCompleted(id: string): boolean {
-    return this.completedPuzzleIds.has(id);
-  }
-
+  /** Moves to the next chapter if there is one. */
   advanceChapter(totalChapters: number): boolean {
     if (this.currentChapterIndex + 1 >= totalChapters) {
       return false;
     }
     this.currentChapterIndex += 1;
     return true;
-  }
-
-  get chapterCount(): number {
-    return this.completedChapterIndexes.size;
   }
 }

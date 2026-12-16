@@ -1,10 +1,15 @@
-import { Item } from "./Item";
+import type { Item } from "./Item";
 
+/** Mr. Ndoye's bag. Items are keyed by id, so the same item is never stored twice. */
 export class Inventory {
-  private readonly items = new Map<string, Item>();
+  private items: Map<string, Item>;
+
+  constructor() {
+    this.items = new Map<string, Item>();
+  }
 
   add(item: Item): void {
-    this.items.set(item.name.toLowerCase(), item);
+    this.items.set(item.getId(), item);
   }
 
   remove(name: string): Item | undefined {
@@ -28,7 +33,7 @@ export class Inventory {
     return Array.from(this.items.values());
   }
 
-  get size(): number {
+  size(): number {
     return this.items.size;
   }
 }

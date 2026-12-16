@@ -8,46 +8,51 @@ export const ACTION_COSTS = {
 
 export type WarningThreshold = 10 | 5 | 2;
 
-export class Timer {
-  private remaining: number;
-  private readonly triggeredWarnings = new Set<WarningThreshold>();
+const WARNING_THRESHOLDS: readonly WarningThreshold[] = [2, 5, 10];
 
-  constructor(public readonly maxUnits: number = 20) {
+export class Timer {
+  private maxUnits: number;
+  private remaining: number;
+  private triggeredWarnings: Set<WarningThreshold>;
+
+  constructor(maxUnits: number) {
+    this.maxUnits = maxUnits;
     this.remaining = maxUnits;
+    this.triggeredWarnings = new Set<WarningThreshold>();
   }
 
   getRemaining(): number {
     return this.remaining;
   }
 
+  getMaxUnits(): number {
+    return this.maxUnits;
+  }
+
   isExpired(): boolean {
     return this.remaining <= 0;
   }
 
+  /**
+   * Rule: time never goes below 0, and nothing more can be spent once it is expired.
+   * Returns a warning threshold the first time the remaining time drops to or below it.
+   */
   spend(units: number): WarningThreshold | undefined {
     if (units <= 0 || this.isExpired()) {
       return undefined;
     }
 
     this.remaining = Math.max(0, this.remaining - units);
-
     if (this.remaining <= 0) {
       return undefined;
     }
 
-    const thresholds: readonly WarningThreshold[] = [2, 5, 10];
-    for (const threshold of thresholds) {
+    for (const threshold of WARNING_THRESHOLDS) {
       if (this.remaining <= threshold && !this.triggeredWarnings.has(threshold)) {
         this.triggeredWarnings.add(threshold);
         return threshold;
       }
     }
-
     return undefined;
-  }
-
-  reset(): void {
-    this.remaining = this.maxUnits;
-    this.triggeredWarnings.clear();
   }
 }

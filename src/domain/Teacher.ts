@@ -1,18 +1,14 @@
-import type { Inventory } from "../items/Inventory";
-import type { Item } from "../items/Item";
-import type { Location } from "../world/Location";
+import type { Inventory } from "./Inventory";
+import type { Item } from "./Item";
+import type { Location } from "./Location";
 import { Character } from "./Character";
 
 export class Teacher extends Character {
-  private readonly inventory: Inventory;
+  private inventory: Inventory;
 
   constructor(name: string, description: string, inventory: Inventory) {
     super(name, description);
     this.inventory = inventory;
-  }
-
-  introduce(): string {
-    return `${this.name}: "${this.description} Stay close, everyone—we will find a way back."`;
   }
 
   speak(): string {
@@ -23,15 +19,8 @@ export class Teacher extends Character {
     return `${this.name} leads the students to ${location.getName()}.`;
   }
 
-  collectItem(item: Item): void {
+  collectItem(item: Item): string {
     this.inventory.add(item);
-  }
-
-  inspect(location: Location): string {
-    return location.describe();
-  }
-
-  getInventory(): Inventory {
-    return this.inventory;
+    return `${this.name} picks up ${item.getName()} and stores it in the bag.`;
   }
 }
